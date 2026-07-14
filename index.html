@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energie sichtbar machen · InnerVision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Lato:wght@300;400;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sage:#8FA67A; --sage-d:#6f855c; --sage-soft:#eaf0e3;
+  --apricot:#F4C27E; --apricot-soft:#fbe6cd;
+  --altrosa:#D3B1C2; --altrosa-soft:#f3e7ee;
+  --ink:#2c2c2c; --soft:#6b6b6b; --line:#e7dbe2;
+  --paper:#fffdfb; --card:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Lato',sans-serif; color:var(--ink);
+  background:
+    radial-gradient(1200px 500px at 80% -10%, var(--altrosa-soft), transparent 60%),
+    radial-gradient(900px 450px at -10% 20%, var(--sage-soft), transparent 55%),
+    var(--paper);
+  line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+
+/* header */
+header{padding:54px 0 20px;text-align:center}
+.brandline{font-family:'Lato';font-weight:700;letter-spacing:.22em;font-size:12px;color:var(--sage-d);text-transform:uppercase}
+.brandsep{width:46px;height:2px;background:var(--apricot);margin:12px auto 14px;border-radius:2px}
+h1{font-family:'Cormorant Garamond';font-weight:500;font-size:clamp(34px,6vw,58px);line-height:1.05;color:#3a3a3a;letter-spacing:.5px}
+.lead{max-width:620px;margin:16px auto 0;color:var(--soft);font-size:17px}
+.leadquote{font-family:'Caveat';font-size:24px;color:var(--sage-d);margin-top:10px}
+
+/* guide */
+.guide{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px 30px;margin:34px 0 4px;
+  box-shadow:0 12px 40px rgba(150,120,140,.09)}
+.guide-head{text-align:center;max-width:660px;margin:0 auto 26px}
+.guide-title{font-family:'Cormorant Garamond';font-weight:600;font-size:clamp(26px,4vw,34px);color:#3a3a3a;margin:4px 0 10px}
+.guide-sub{color:var(--soft);font-size:15.5px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:#fbf9fb;border:1px solid var(--line);border-radius:16px;padding:22px 20px;position:relative}
+.stepno{width:36px;height:36px;border-radius:50%;background:var(--sage);color:#fff;font-family:'Cormorant Garamond';
+  font-weight:600;font-size:20px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;
+  box-shadow:0 4px 12px rgba(143,166,122,.4)}
+.step h3{font-family:'Cormorant Garamond';font-weight:600;font-size:20px;color:#3a3a3a;margin-bottom:6px}
+.step p{font-size:14px;color:#3d3d3d;line-height:1.55}
+.step a{color:var(--sage-d);font-weight:700;text-decoration:none;border-bottom:1px solid var(--apricot)}
+.guide-note{text-align:center;max-width:600px;margin:22px auto 0;font-size:14px;color:var(--soft);font-style:italic}
+
+/* mode switch */
+.mode{display:flex;gap:8px;justify-content:center;margin:30px auto 8px;background:var(--card);
+  padding:6px;border-radius:100px;width:max-content;box-shadow:0 6px 24px rgba(140,110,130,.10);border:1px solid var(--line)}
+.mode button{border:0;background:transparent;font-family:'Lato';font-weight:700;font-size:14px;color:var(--soft);
+  padding:11px 22px;border-radius:100px;cursor:pointer;transition:.25s;letter-spacing:.02em}
+.mode button.on{background:var(--sage);color:#fff;box-shadow:0 4px 14px rgba(143,166,122,.4)}
+
+/* person panels */
+.people{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:26px 0 8px}
+.people.solo{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 22px;
+  box-shadow:0 10px 34px rgba(150,120,140,.09)}
+.panel h2{font-family:'Cormorant Garamond';font-weight:600;font-size:26px;color:#3a3a3a;display:flex;align-items:center;gap:10px}
+.dot{width:12px;height:12px;border-radius:50%}
+.pA .dot{background:var(--sage)} .pB .dot{background:var(--altrosa)}
+.namefield{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-family:'Lato';font-size:15px;color:var(--ink);margin:14px 0 18px;background:#fdfbfd}
+.namefield:focus{outline:none;border-color:var(--sage)}
+label.field{display:block;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sage-d);margin:16px 0 8px}
+select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 13px;font-family:'Lato';font-size:15px;color:var(--ink);background:#fdfbfd;cursor:pointer}
+select:focus{outline:none;border-color:var(--sage)}
+
+/* centers picker */
+.hint{font-size:12.5px;color:var(--soft);margin:2px 0 10px;line-height:1.45}
+.centers{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid var(--line);background:#fdfbfd;color:var(--soft);border-radius:100px;
+  padding:8px 13px;font-size:13px;font-family:'Lato';font-weight:700;cursor:pointer;transition:.18s;user-select:none}
+.chip:hover{border-color:var(--sage)}
+.chip.def{background:var(--sage);color:#fff;border-color:var(--sage)}
+.legend{display:flex;gap:18px;margin-top:12px;font-size:12px;color:var(--soft);flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:13px;height:13px;border-radius:4px;border:1px solid var(--line)}
+.sw.on{background:var(--sage);border-color:var(--sage)} .sw.off{background:#fdfbfd}
+
+/* CTA */
+.go{display:block;margin:28px auto 0;background:var(--sage);color:#fff;border:0;font-family:'Lato';font-weight:700;
+  font-size:16px;letter-spacing:.03em;padding:15px 40px;border-radius:100px;cursor:pointer;transition:.22s;
+  box-shadow:0 10px 26px rgba(143,166,122,.36)}
+.go:hover{background:var(--sage-d);transform:translateY(-1px)}
+
+/* results */
+#result{margin:40px 0 20px}
+.rblock{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 30px;margin-bottom:22px;
+  box-shadow:0 12px 40px rgba(150,120,140,.10);opacity:0;transform:translateY(14px);animation:rise .55s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.eyebrow{font-weight:700;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--sage-d);margin-bottom:6px}
+.rblock h3{font-family:'Cormorant Garamond';font-weight:600;font-size:30px;color:#3a3a3a;line-height:1.12;margin-bottom:4px}
+.rblock h4{font-family:'Cormorant Garamond';font-weight:600;font-size:22px;color:#3a3a3a;margin:20px 0 4px}
+.rblock p{margin:10px 0;color:#3d3d3d}
+.rblock p.small{color:var(--soft);font-size:14px}
+
+/* two-up compare */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch;margin-top:8px}
+.vscard{background:#fbf9fb;border:1px solid var(--line);border-radius:16px;padding:18px 18px}
+.vscard.a{border-top:3px solid var(--sage)} .vscard.b{border-top:3px solid var(--altrosa)}
+.vscard .who{font-weight:700;font-size:13px;letter-spacing:.04em;color:var(--soft);margin-bottom:2px}
+.vscard .ty{font-family:'Cormorant Garamond';font-weight:600;font-size:22px;color:#3a3a3a;margin-bottom:8px}
+.vscard ul{list-style:none;margin:0} .vscard li{position:relative;padding-left:16px;margin:6px 0;font-size:14px;color:#3d3d3d}
+.vscard li:before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--sage)}
+.vscard.b li:before{background:var(--altrosa)}
+.vsmid{display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond';font-style:italic;font-size:20px;color:var(--soft)}
+
+.friction{background:linear-gradient(180deg,var(--apricot-soft),#fff);border:1px solid var(--apricot);border-radius:16px;padding:20px 22px;margin-top:18px}
+.friction .eyebrow{color:#b8863d}
+
+/* center rows */
+.crow{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.crow:first-of-type{border-top:0}
+.cname{font-family:'Cormorant Garamond';font-weight:600;font-size:19px;color:#3a3a3a}
+.states{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.pill{font-size:11px;font-weight:700;letter-spacing:.04em;border-radius:100px;padding:4px 10px}
+.pill.def{background:var(--sage-soft);color:var(--sage-d)}
+.pill.open{background:var(--altrosa-soft);color:#9c6f88}
+.ctext p{margin:6px 0}
+.mismatch{background:#fbf9fb;border-left:3px solid var(--apricot);padding:12px 14px;border-radius:8px;margin-top:8px;font-size:14.5px;color:#3d3d3d}
+.samebox{border-radius:10px;padding:12px 14px;margin-top:8px;font-size:14.5px;color:#3d3d3d}
+.samebox.def{background:var(--sage-soft);border-left:3px solid var(--sage)}
+.samebox.open{background:var(--altrosa-soft);border-left:3px solid var(--altrosa)}
+.samebox .tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  margin-bottom:6px;padding:3px 9px;border-radius:100px;background:#fff}
+.samebox.def .tag{color:var(--sage-d)} .samebox.open .tag{color:#9c6f88}
+.samebox p{margin:0}
+.body-note{margin-top:8px;font-size:12.5px;color:#8a8a8a;line-height:1.45;border-top:1px dashed var(--line);padding-top:6px}
+
+.footer{text-align:center;padding:34px 0 60px;color:var(--soft);font-size:13px}
+.footer a{color:var(--sage-d);text-decoration:none;font-weight:700}
+.disc{max-width:640px;margin:14px auto 0;font-size:12px;color:#9a9a9a;line-height:1.5}
+
+@media(max-width:760px){
+  .steps{grid-template-columns:1fr}
+  .guide{padding:26px 20px}
+  .people,.people.solo{grid-template-columns:1fr}
+  .vs{grid-template-columns:1fr}
+  .vsmid{padding:6px 0}
+  .crow{grid-template-columns:1fr}
+  .rblock{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brandline">InnerVision · Kerstin Püringer</div>
+  <div class="brandsep"></div>
+  <h1>Wer bist du,<br>und wo trefft ihr euch?</h1>
+  <p class="lead">Dieser Rechner zeigt dir, wie du mit deiner Energie umgehst und warum sich zwei Menschen oft missverstehen, obwohl beide es gut meinen.</p>
+  <p class="leadquote">Verstehen statt bewerten.</p>
+</header>
+
+<!-- Anleitung: Chart finden -->
+<section class="guide" id="guide">
+  <div class="guide-head">
+    <div class="eyebrow" style="color:var(--sage-d)">Bevor du startest</div>
+    <h2 class="guide-title">So findest du heraus, wer du bist</h2>
+    <p class="guide-sub">Damit dir dieser Rechner etwas Echtes zeigen kann, brauchst du drei Werte aus deinem Chart. Dein Chart wird aus deinen Geburtsdaten berechnet, nicht aus einem Gefühl. Keine Sorge, das dauert nur zwei Minuten und ist kostenlos.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="stepno">1</div>
+      <h3>Chart erstellen</h3>
+      <p>Geh auf <a href="https://www.64keys.com/?switchto=de" target="_blank" rel="noopener">64keys.com</a>, melde dich kostenlos an und gib dein Geburtsdatum, deine möglichst genaue Geburtszeit und deinen Geburtsort ein. Schon wenige Minuten Unterschied bei der Uhrzeit können das Ergebnis verändern, frag im Zweifel im Mutter-Kind-Pass oder auf der Geburtsurkunde nach.</p>
+    </div>
+    <div class="step">
+      <div class="stepno">2</div>
+      <h3>Drei Werte ablesen</h3>
+      <p>In deinem Chart findest du oben oder in der Übersicht deinen <b>Energietyp</b> und deine <b>Autorität</b>. In der Körpergrafik siehst du neun Formen, die <b>Zentren</b>. Alles was <b>farbig</b> ist, ist definiert. Alles was <b>weiß</b> ist, ist offen.</p>
+    </div>
+    <div class="step">
+      <div class="stepno">3</div>
+      <h3>Hier eintragen</h3>
+      <p>Wähl unten deinen Typ und deine Autorität aus und tippe die Zentren an, die bei dir farbig sind. Dann zeigt dir der Rechner, wie du mit deiner Energie umgehst und wo du dich mit anderen triffst oder reibst.</p>
+    </div>
+  </div>
+  <p class="guide-note">Du kennst deine Werte noch nicht genau? Kein Problem. Spiel dich ruhig durch, schau dir die Typen an und finde dich wieder. Für ein wirklich stimmiges Bild lohnt sich dein echtes Chart.</p>
+</section>
+
+<div class="mode">
+  <button id="mSolo" class="on" onclick="setMode('solo')">Eine Person</button>
+  <button id="mDuo" onclick="setMode('duo')">Zwei vergleichen</button>
+</div>
+
+<div class="people solo" id="people">
+  <!-- Person A -->
+  <div class="panel pA">
+    <h2><span class="dot"></span>Person A</h2>
+    <input class="namefield" id="nameA" placeholder="Name (optional), z.B. Ich" maxlength="24">
+    <label class="field">Energietyp</label>
+    <select id="typeA"></select>
+    <label class="field">Autorität</label>
+    <select id="authA"></select>
+    <label class="field">Definierte Zentren</label>
+    <p class="hint">Tippe die Zentren an, die im Chart farbig (definiert) sind. Alles, was du nicht antippst, gilt als offen.</p>
+    <div class="centers" id="centersA"></div>
+    <div class="legend">
+      <span><i class="sw on"></i>definiert (farbig)</span>
+      <span><i class="sw off"></i>offen (weiß)</span>
+    </div>
+  </div>
+  <!-- Person B -->
+  <div class="panel pB" id="panelB" style="display:none">
+    <h2><span class="dot"></span>Person B</h2>
+    <input class="namefield" id="nameB" placeholder="Name (optional), z.B. Mein Gegenüber" maxlength="24">
+    <label class="field">Energietyp</label>
+    <select id="typeB"></select>
+    <label class="field">Autorität</label>
+    <select id="authB"></select>
+    <label class="field">Definierte Zentren</label>
+    <p class="hint">Tippe die Zentren an, die im Chart farbig (definiert) sind.</p>
+    <div class="centers" id="centersB"></div>
+    <div class="legend">
+      <span><i class="sw on"></i>definiert (farbig)</span>
+      <span><i class="sw off"></i>offen (weiß)</span>
+    </div>
+  </div>
+</div>
+
+<button class="go" onclick="run()">Zeig mir das Bild</button>
+
+<div id="result"></div>
+
+<div class="footer">
+  <p>Erstellt mit Liebe von <a href="https://www.innervision.at">innervision.at</a></p>
+  <p class="disc">Dieser Rechner dient der Orientierung und Selbsterkenntnis. Human Design ist kein wissenschaftlich fundiertes System und ersetzt keine medizinische oder therapeutische Beratung. Er stellt keine Diagnose. Du kennst dich selbst am besten, nimm mit, was sich für dich stimmig anfühlt.</p>
+</div>
+
+</div>
+
+<script>
+/* ---------- DATEN (aus dem InnerVision Material) ---------- */
+
+const TYPES = {
+  generator:{
+    label:"Generator",
+    energie:"Viel, gleichmäßige Kraft",
+    projekt:["Startet, wenn dich etwas anzieht","Bleibt dran, wenn es sich lebendig anfühlt","Braucht am Abend Bewegung, um die Batterie zu leeren"],
+    strategie:"Warten und reagieren. Nicht selbst anschieben, sondern spüren, was auf dich zukommt.",
+    kurz:"Deine Kraft kommt aus dem Sakral. Sie will jeden Tag durch Freude geladen und wieder entladen werden."
+  },
+  mangen:{
+    label:"Manifestierender Generator",
+    energie:"Viel Kraft, schnell und vielseitig",
+    projekt:["Springt schnell rein, oft mehrere Dinge parallel","Überspringt gern Schritte","Wird ungeduldig, wenn es sich zäh anfühlt"],
+    strategie:"Warten und reagieren, dann zügig loslegen. Ein kurzer innerer Check vor dem Sprung erspart dir viele Umwege.",
+    kurz:"Du bist ein Generator mit Tempo. Deine Kraft ist schnell, sprunghaft und kann viel auf einmal."
+  },
+  projektor:{
+    label:"Projektor",
+    energie:"Keine eigene Dauerkraft, dafür tiefer Blick",
+    projekt:["Sieht schnell, wie etwas besser laufen könnte","Wirkt am stärksten, wenn er eingeladen und gefragt wird","Braucht mehr Pausen als andere"],
+    strategie:"Auf Einladung und Anerkennung warten. Deine Gabe entfaltet sich, wenn man dich fragt, nicht wenn du dich aufdrängst.",
+    kurz:"Du hast keine gleichmäßige Arbeitskraft wie ein Generator. Deine Stärke ist der Überblick, das Erkennen von Mustern."
+  },
+  manifestor:{
+    label:"Manifestor",
+    energie:"Schubweise Kraft, stößt an",
+    projekt:["Startet einfach, ohne zu fragen","Bringt Dinge ins Rollen","Zieht sich danach zurück, um Kraft zu tanken"],
+    strategie:"Informieren, bevor du loslegst. Nicht um Erlaubnis zu fragen, sondern damit andere sich nicht überrumpelt fühlen.",
+    kurz:"Du bist da, um anzustoßen. Deine Energie kommt in Schüben, nicht gleichmäßig."
+  },
+  reflektor:{
+    label:"Reflektor",
+    energie:"Spiegelt die Energie der Umgebung",
+    projekt:["Nimmt sehr stark auf, wie das Umfeld tickt","Braucht die richtigen Orte und Menschen","Entscheidet am besten über längere Zeit, nicht sofort"],
+    strategie:"Einen Mondzyklus, also rund einen Monat, mit wichtigen Entscheidungen warten und mit vertrauten Menschen sprechen.",
+    kurz:"Du bist ein feiner Spiegel. Du zeigst, wie gesund oder ungesund eine Umgebung ist. Dein Umfeld ist deshalb für dich alles."
+  }
+};
+
+const AUTH = {
+  sakral:{label:"Sakral", text:"Deine Wahrheit sitzt im Bauch. Ein sofortiges Ja oder Nein aus dem Bauchgefühl, noch bevor der Kopf mitredet. Vertrau der ersten Körperreaktion."},
+  emotional:{label:"Emotional", text:"Du entscheidest über die Zeit, nicht im Moment. Deine Gefühle kommen in Wellen. Schlaf mindestens einmal darüber und warte auf den ruhigen Punkt, bevor du zusagst."},
+  milz:{label:"Milz / Splen", text:"Deine Wahrheit ist ein leiser, blitzschneller Impuls im Jetzt. Er kommt nur einmal. Gehst du ihn über, ist er nicht gleich wieder da. Er braucht Ruhe, um hörbar zu sein."},
+  herz:{label:"Herz / Ego", text:"Du entscheidest aus deinem Willen. Was will ich wirklich, und bin ich bereit dafür loszugehen? Wenn dein Herz voll dahinter steht, ist es dein Ja."},
+  gzentrum:{label:"Selbst / G", text:"Deine Wahrheit zeigt sich über deine Ausrichtung und darüber, was sich richtig anfühlt für dich. Sprich es aus und hör, was stimmig klingt."},
+  mental:{label:"Mental / Umgebung", text:"Du findest Klarheit im Gespräch und am richtigen Ort. Rede dich durch die Sache, mit vertrauten Menschen. Nicht sie geben dir die Antwort, das Sprechen bringt sie in dir hervor."},
+  mond:{label:"Mond (Reflektor)", text:"Du brauchst Zeit. Lass eine wichtige Entscheidung rund einen Monat reifen und sprich mit Menschen, denen du vertraust. Klarheit kommt bei dir langsam und zuverlässig."}
+};
+
+/* Zentren: Funktion, Körperebene, definiert/offen + spezifische Paar-Texte (aus dem Material) */
+const CENTERS = [
+  {id:"kopf",name:"Kopf",fn:"Inspiration, Fragen, Ideen",
+    koerper:"Kopf und Zirbeldrüse. Zeigt sich bei Druck als Gedankenkreisen, Schlafunruhe oder das Gefühl geistiger Überladung.",
+    def:"Du hast eine gleichbleibende Art zu denken und dich inspirieren zu lassen. Deine Fragen kommen aus dir selbst.",
+    open:"Du bist offen für die Gedanken und Fragen anderer. Du grübelst leicht über Dinge nach, die gar nicht deine sind. Dein Schlüssel ist zu erkennen, welche Frage wirklich deine ist.",
+    both_def:"Ihr denkt beide aus euch heraus und lasst euch gedanklich nicht so leicht verunsichern. Ihr könnt euch mit euren Ideen gegenseitig anregen, ohne euch im Kopf des anderen zu verlieren.",
+    both_open:"Ihr nehmt beide gern die Fragen und Themen anderer auf. Zusammen kann das dazu führen, dass ihr euch in Gedanken verliert, die gar nicht eure sind, zum Beispiel stundenlang das Problem einer dritten Person wälzt. Achtet darauf, immer wieder zu fragen, ist das gerade wirklich unser Thema.",
+    mismatch:"Die definierte Person gibt den Denkanstoß, die offene Person nimmt ihn auf und trägt die Frage oft länger mit sich herum, als der anderen bewusst ist. Für die offene Person kann das anstrengend sein, weil ihr Kopf mit einem Thema beschäftigt ist, das gar nicht von ihr kommt."},
+  {id:"ajna",name:"Ajna",fn:"Verstand, Meinung, Einordnen",
+    koerper:"Kopf, Hypophyse, Nervensystem. Bei Überlastung Konzentrationsprobleme, innere Unruhe oder das Gefühl, den Kopf nicht abstellen zu können.",
+    def:"Du hast eine feste Art, Dinge zu verarbeiten und Meinungen zu bilden. Du weißt oft schnell, wie du etwas siehst.",
+    open:"Du kannst viele Sichtweisen einnehmen und musst nicht auf einer Meinung beharren. Genau darin liegt deine besondere Offenheit. Du musst nicht immer sicher wirken.",
+    both_def:"Ihr habt beide klare Meinungen und eine feste Art zu denken. Das gibt Stabilität, kann aber auch bedeuten, dass ihr beide auf eurer Sicht beharrt. Gut, wenn ihr eure Festigkeit als Ergänzung nutzt statt als Wettstreit.",
+    both_open:"Ihr seid beide gedanklich flexibel und offen für viele Sichtweisen. Das macht euch neugierig und weit, gemeinsam kann es aber schwerfallen, zu einer Entscheidung zu kommen, weil beide alle Seiten sehen. Manchmal hilft es, bewusst festzulegen, wer den Punkt setzt.",
+    mismatch:"Die definierte Person klingt sehr sicher in ihrer Meinung. Die offene Person übernimmt diese Sicherheit leicht und hält sie für die eigene Überzeugung, obwohl sie eigentlich offen für mehr Sichtweisen wäre."},
+  {id:"kehl",name:"Kehle",fn:"Ausdruck, Sprechen, Handeln",
+    koerper:"Kehle, Hals, Schultern, Nacken, Schilddrüse. Bei Ungleichgewicht Halsverspannung, Heiserkeit oder das Gefühl, nicht gehört zu werden.",
+    def:"Du hast einen verlässlichen Zugang zu deinem Ausdruck. Worte und Handeln kommen bei dir gleichmäßig.",
+    open:"Dein Ausdruck ist nicht immer gleich. Manchmal sprudelt es, manchmal fehlen die Worte. Du musst nicht ständig etwas sagen, um dazuzugehören.",
+    both_def:"Ihr habt beide einen verlässlichen Ausdruck und könnt gut sagen, was ihr meint. Achtet darauf, einander ausreden zu lassen, sonst redet ihr beide gleichzeitig los.",
+    both_open:"Ihr sprecht beide nicht immer gleichmäßig. In der richtigen Runde sprudelt es, unter Druck werden beide still. Setzt euch nicht gegenseitig unter Zugzwang, etwas sagen zu müssen.",
+    mismatch:"Die definierte Person bestimmt oft den Ton und das Sprechtempo. Die offene Person passt sich an und redet in dieser Gegenwart anders als allein, manchmal mehr, manchmal weniger, als ihr eigentlich entspricht."},
+  {id:"g",name:"G-Zentrum",fn:"Identität, Liebe, Richtung",
+    koerper:"Leber, Blut, Blutkreislauf. Bei Belastung Müdigkeit, Kreislaufschwankungen oder das Gefühl, die eigene Richtung verloren zu haben.",
+    def:"Du trägst eine stabile innere Ausrichtung in dir. Du weißt meist, wer du bist und wohin du gehörst.",
+    open:"Deine Richtung verändert sich mit den Menschen und Orten um dich herum. Du bist wandelbar. Der richtige Ort und die richtigen Menschen sind für dich deshalb entscheidend.",
+    both_def:"Ihr wisst beide, wer ihr seid und wohin ihr wollt. Das gibt eurer Verbindung eine klare Richtung. Achtet nur darauf, dass eure beiden festen Wege auch zusammenpassen.",
+    both_open:"Ihr sucht beide eure Richtung eher im Außen, über Menschen und Orte. Gemeinsam kann das heißen, dass ihr euch gegenseitig immer wieder neu ausrichtet und keiner die feste Linie hält. Ein gutes, stabiles Umfeld ist für euch beide besonders wichtig.",
+    mismatch:"Die offene Person orientiert sich stark an der Richtung der definierten. Das kann angenehm sein und Halt geben. Verliert sie diese Nähe aber, kann sich die eigene Richtung plötzlich unklar anfühlen. Wichtig ist, dass die offene Person auch eigene Orte und Menschen hat, die ihr guttun."},
+  {id:"herz",name:"Herz / Ego",fn:"Wille, Durchsetzung, Selbstwert",
+    koerper:"Herzmuskel, Magen, Gallenblase, Thymusdrüse. Bei Überbeanspruchung Magendruck, Erschöpfung oder ein geschwächtes Immunsystem.",
+    def:"Du hast einen verlässlichen Willen. Du kannst dir etwas vornehmen und es durchziehen.",
+    open:"Dein Wille ist nicht konstant. Du musst dir und anderen nichts beweisen. Vorsicht vor Versprechen, die du im Moment gibst, um dich wertvoll zu fühlen.",
+    both_def:"Ihr habt beide einen starken Willen und könnt Dinge durchziehen. Das ist kraftvoll, kann aber zum Kräftemessen werden. Gut, wenn ihr euren Willen auf gemeinsame Ziele richtet statt gegeneinander.",
+    both_open:"Ihr müsst euch beide nichts beweisen, auch wenn es sich manchmal anders anfühlt. Achtet darauf, euch nicht gegenseitig in Versprechen oder Leistung hineinzusteigern, nur um euch wertvoll zu fühlen. Euer Wert hängt nicht an dem, was ihr schafft.",
+    mismatch:"Die offene Person will sich vor der definierten oft beweisen und übernimmt sich. Sie sagt Ja aus dem Wunsch zu genügen, nicht aus echter Kraft, und merkt zu spät, dass sie zu viel versprochen hat."},
+  {id:"milz",name:"Milz",fn:"Intuition, Instinkt, Gesundheit",
+    koerper:"Milz, Immunsystem, Lymphe. Bei Ungleichgewicht häufige Infekte, langsame Erholung oder eine ständige, unbestimmte Sorge um die Gesundheit.",
+    def:"Du hast ein verlässliches Bauchgespür für Sicherheit und Gesundheit. Dein Instinkt ist konstant da und zeigt dir im Moment, was gut für dich ist. Du strahlst dadurch Sicherheit aus.",
+    open:"Du spürst sehr fein, wie es anderen geht. Gleichzeitig machst du dir schneller Sorgen um deine Gesundheit und sehnst dich nach Sicherheit. Du hältst manchmal an Dingen fest, die dir nicht guttun.",
+    both_def:"Hier trefft ihr euch auf gleicher Wellenlänge, und das gibt echten Halt. Halt heißt bei der Milz: Ihr habt beide ein konstantes, schnelles Bauchgespür für Sicherheit, das euch im Jetzt sagt, ob etwas stimmt oder nicht. Ihr strahlt beide Ruhe aus, und ihr müsst euch gegenseitig nicht ständig rückversichern, weil beide diese innere Sicherheit in sich tragen. In eurer Nähe fühlen sich auch andere oft getragen und geschützt. Achtet nur darauf, dass ihr euren Instinkt wirklich lebt und nicht überhört, denn diese Signale kommen leise und nur einmal.",
+    both_open:"Ihr seid beide sehr feinfühlig für das, was um euch herum passiert, und spürt schnell, wenn etwas nicht stimmt. Das ist eine große Gabe im Umgang mit Menschen. Gemeinsam kann es aber sein, dass ihr euch in Sorge um Gesundheit oder Sicherheit gegenseitig ansteckt, oder aneinander festhaltet aus dem Wunsch nach Geborgenheit. Prüft ab und zu, ob eine Angst wirklich eure ist oder nur die Stimmung im Raum.",
+    mismatch:"Die offene Person fühlt sich in der Nähe der definierten sicher und gehalten. Diese Sehnsucht nach Sicherheit ist schön, kann die offene Person aber an Situationen binden, die eigentlich nicht mehr passen. Die definierte Person darf wissen, dass sich andere leicht stark an sie anlehnen."},
+  {id:"solar",name:"Solarplexus",fn:"Gefühle, Stimmung, Nähe",
+    koerper:"Haut, Nervensystem, Niere, Bauchspeicheldrüse, Verdauung, Lunge. Emotionale Anspannung zeigt sich hier oft als Hautreaktion, Magen-Darm-Beschwerden, flache Atmung oder schwankender Blutzucker.",
+    def:"Deine Gefühle bewegen sich in Wellen, mal leicht, mal schwer. Du erlebst emotional intensiv und zeigst das auch.",
+    open:"Du bist emotional aufnehmend. Du spürst die Gefühle im Raum oft stärker als die Person selbst und denkst, es seien deine. Sobald du für dich bist, verändert sich das Gefühl wieder. Das zeigt dir, es war nicht deins.",
+    both_def:"Ihr erlebt beide eure Gefühle in Wellen, mal oben, mal unten. Ihr versteht die emotionale Tiefe des anderen, weil ihr sie selbst kennt. Wenn eure Wellen aber gleichzeitig unten sind, kann es gemeinsam schwer werden. Wichtig für euch beide: keine großen Entscheidungen im Tief treffen, sondern auf den ruhigen Punkt warten.",
+    both_open:"Ihr nehmt beide die Gefühle von außen auf und seid emotional sehr feinfühlig. Zusammen könnt ihr euch leicht gegenseitig hochschaukeln: Einer spürt eine Anspannung im Raum, der andere nimmt sie auf, und plötzlich ist eine Stimmung da, die ursprünglich von keinem von euch kam. Weil dieses Zentrum körperlich mit Haut, Verdauung und Nervensystem verbunden ist, schlägt so etwas bei euch schnell auch auf den Körper. Der Schlüssel für euch beide: kurz auseinandergehen und spüren, verändert sich mein Gefühl, wenn ich allein bin? Dann war es nicht meins.",
+    mismatch:"Genau hier entsteht das häufigste Missverstehen. Die offene Person nimmt die Stimmung der definierten auf, hält sie für die eigene und richtet sich danach aus, oft um Konflikte zu vermeiden. Weil der Solarplexus körperlich mit Haut, Nervensystem und Verdauung verbunden ist, kann sich diese aufgenommene Anspannung bei der offenen Person sogar körperlich zeigen. Ihr Schlüssel ist zu erkennen, was wirklich ihrs ist und was sie nur aufgenommen hat."},
+  {id:"sakral",name:"Sakral",fn:"Lebenskraft, Antrieb, Ausdauer",
+    koerper:"Eierstöcke, Hoden, Hormone, Verdauung, unterer Rücken. Bei Überlastung Erschöpfung, Schmerzen im unteren Rücken, Zyklus- oder Hormonschwankungen.",
+    def:"Du trägst eine konstante, starke Lebensenergie in dir. Sie will täglich sinnvoll verbraucht werden.",
+    open:"Du hast keine gleichmäßige Dauerkraft. Du weißt oft nicht, wann genug ist, und arbeitest leicht über deine Grenze hinaus. Ruhephasen sind für dich kein Luxus, sondern nötig.",
+    both_def:"Ihr habt beide viel und gleichmäßige Kraft. Gemeinsam könnt ihr richtig etwas bewegen, solange ihr beide tut, was euch wirklich Freude macht. Achtet nur darauf, dass ihr euch abends bewegt und die Batterie leert, sonst kommt keiner von euch zur Ruhe.",
+    both_open:"Ihr habt beide keine konstante Dauerkraft und spürt eure Grenze oft zu spät. Zusammen besteht die Gefahr, dass ihr euch gegenseitig antreibt und beide über eure Kraft geht, weil keiner der bremsende Teil ist. Pausen sind für euch beide kein Luxus. Plant sie bewusst ein, bevor die Erschöpfung kommt.",
+    mismatch:"Die offene Person hält bei der definierten mit und übernimmt sich dabei. Sie merkt zu spät, dass sie über ihre Kraft gegangen ist, weil sie das Tempo der anderen mitgeht. Die definierte Person darf verstehen, dass ihre Ausdauer für die andere nicht der Maßstab ist."},
+  {id:"wurzel",name:"Wurzel",fn:"Druck, Antrieb, Stress",
+    koerper:"Nebennieren, Beine, Hüften. Bei Dauerdruck Nebennierenerschöpfung, innere Unruhe, Schweregefühl in den Beinen, Schwierigkeiten abzuschalten.",
+    def:"Du hast einen konstanten inneren Druck, der dich ins Tun bringt und Dinge voranbringt.",
+    open:"Du nimmst Druck stärker wahr, als er ist. Du willst Dinge schnell erledigen, um endlich Ruhe zu haben, doch der Druck kommt immer wieder. So entsteht leicht ein Hamsterrad-Gefühl.",
+    both_def:"Ihr habt beide einen verlässlichen Antrieb und bringt Dinge in Bewegung. Gemeinsam entsteht viel Tatkraft. Achtet nur darauf, dass ihr euch auch bewusst Ruhephasen gönnt, sonst läuft der Motor bei beiden dauerhaft heiß.",
+    both_open:"Ihr nehmt beide Druck stärker wahr, als er ist, und wollt Dinge schnell wegschaffen, um Ruhe zu haben. Zusammen könnt ihr euch in ein gemeinsames Hamsterrad hineinsteigern, in dem einer den anderen antreibt. Weil die Wurzel körperlich die Nebennieren betrifft, geht das auf Dauer an eure Substanz. Erinnert euch gegenseitig daran, dass der Druck nicht verschwindet, wenn ihr schneller macht.",
+    mismatch:"Die offene Person übernimmt den Druck und die Eile der definierten. Sie hetzt Aufgaben durch, um den Druck loszuwerden, der eigentlich gar nicht ihrer ist, und kommt dabei kaum zur Ruhe. Für die offene Person hilft es sehr zu wissen, dass dieser Druck von außen kommt."}
+];
+
+/* Reibungspaare zwischen Typen */
+function frictionText(a,b){
+  const t=[a,b].sort().join("|");
+  const M={
+    "generator|projektor":"Der Generator hat viel Kraft und will loslegen, der Projektor braucht Einladung und Pausen. Der Projektor kann sich übergangen fühlen, der Generator hält den Projektor manchmal für zu passiv. Dabei arbeitet der eine mit Ausdauer, der andere mit Überblick.",
+    "generator|manifestor":"Der Manifestor legt einfach los, der Generator wartet auf das, was ihn anzieht. Der Generator kann sich überrumpelt fühlen, der Manifestor ungebremst. Wenn der Manifestor kurz informiert, bevor er startet, entspannt sich das sofort.",
+    "generator|reflektor":"Der Generator entscheidet schnell aus dem Bauch, der Reflektor braucht Zeit und das richtige Umfeld. Der Generator sollte den Reflektor nicht drängen, der Reflektor spiegelt dem Generator oft ungeschönt, wie gesund die gemeinsame Umgebung wirklich ist.",
+    "generator|generator":"Zwei Generatoren tanken sich gegenseitig auf, wenn beide tun, was sie lieben. Schwierig wird es, wenn einer aus Pflicht mitmacht statt aus echtem Ja. Dann leert sich die Batterie, ohne dass klar ist warum.",
+    "mangen|projektor":"Der manifestierende Generator ist schnell und macht mehreres gleichzeitig, der Projektor braucht Ruhe und Einladung. Der Projektor kann sich abgehängt fühlen, der MG den Projektor für zu langsam halten. Tempo trifft auf Tiefe.",
+    "mangen|manifestor":"Beide wollen los, beide haben Tempo. Das kann zünden oder kollidieren. Wenn beide kurz sagen, was sie vorhaben, statt einfach zu starten, ziehen sie eher an einem Strang.",
+    "mangen|reflektor":"Das Tempo des MG kann den Reflektor überfordern, der Zeit und ein ruhiges Umfeld braucht. Der Reflektor zeigt dem MG dafür sehr genau, ob das gemeinsame Umfeld überhaupt stimmt.",
+    "mangen|generator":"Beide haben Sakralkraft, aber der MG ist sprunghafter. Der Generator bleibt lieber bei einer Sache, der MG springt. Reibung entsteht, wenn der eine den anderen für zu sprunghaft oder zu zäh hält.",
+    "mangen|mangen":"Zwei schnelle Kraftpakete. Gemeinsam geht viel, solange beide ihrem echten Ja folgen. Sobald einer nur mitrennt, um mitzuhalten, kippt die Energie in Erschöpfung.",
+    "projektor|manifestor":"Der Manifestor legt los, der Projektor wartet auf Einladung. Der Projektor fühlt sich leicht übersehen, der Manifestor eingeengt, wenn er sich erklären soll. Anerkennung auf der einen, kurzes Informieren auf der anderen Seite lösen viel.",
+    "projektor|reflektor":"Zwei feinfühlige Wartende. Beide brauchen die richtigen Menschen und genug Zeit. Miteinander sehr verständnisvoll, gemeinsam aber in Gefahr, ins Grübeln und Aufschieben zu geraten, weil niemand den Anfang macht.",
+    "projektor|projektor":"Zwei, die Muster sehen und Überblick haben. Sehr klärend füreinander, solange beide sich gegenseitig einladen und anerkennen. Ohne Einladung wartet jeder auf den anderen.",
+    "manifestor|reflektor":"Der Manifestor stößt an, der Reflektor braucht Zeit zum Spüren. Wenn der Manifestor einfach loslegt, ohne zu informieren, fühlt sich der Reflektor überrollt. Ein kurzer Hinweis vorab macht den Unterschied.",
+    "manifestor|manifestor":"Zwei, die anstoßen wollen. Kraftvoll, aber leicht ein Kampf ums Steuer. Wenn beide einander informieren statt zu überrumpeln, wird aus Konkurrenz ein Team.",
+    "reflektor|reflektor":"Zwei Spiegel. Sehr sensibel füreinander, gemeinsam aber stark vom Umfeld abhängig. Ein gutes Umfeld hebt beide, ein schlechtes zieht beide runter."
+  };
+  return M[t] || "Jeder von euch geht anders mit Energie um. Schon zu wissen, dass der andere nicht falsch tickt, sondern einfach anders, nimmt den meisten Streit die Schärfe.";
+}
+
+/* ---------- SETUP ---------- */
+let mode="solo";
+const defA=new Set(), defB=new Set();
+
+function fillSelects(){
+  const tOpts = Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join("");
+  const aOpts = Object.entries(AUTH).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join("");
+  typeA.innerHTML=tOpts; typeB.innerHTML=tOpts;
+  authA.innerHTML=aOpts; authB.innerHTML=aOpts;
+  authA.value="emotional"; authB.value="sakral";
+}
+function buildChips(container, set){
+  container.innerHTML="";
+  CENTERS.forEach(c=>{
+    const el=document.createElement("div");
+    el.className="chip"; el.textContent=c.name;
+    el.onclick=()=>{ if(set.has(c.id)){set.delete(c.id);el.classList.remove("def");}
+                     else{set.add(c.id);el.classList.add("def");} };
+    container.appendChild(el);
+  });
+}
+fillSelects();
+buildChips(centersA, defA);
+buildChips(centersB, defB);
+
+function setMode(m){
+  mode=m;
+  mSolo.classList.toggle("on", m==="solo");
+  mDuo.classList.toggle("on", m==="duo");
+  panelB.style.display = m==="duo" ? "block" : "none";
+  document.getElementById("people").classList.toggle("solo", m==="solo");
+  result.innerHTML="";
+}
+
+/* ---------- RENDER ---------- */
+function esc(s){return (s||"").replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]));}
+function nameOr(v,fb){v=(v||"").trim();return v?esc(v):fb;}
+
+function personBlock(name,type,auth,defSet){
+  const T=TYPES[type], A=AUTH[auth];
+  const defList = CENTERS.filter(c=>defSet.has(c.id));
+  const openList= CENTERS.filter(c=>!defSet.has(c.id));
+  let html=`<div class="rblock">
+    <div class="eyebrow">Dein Energietyp</div>
+    <h3>${name} · ${T.label}</h3>
+    <p>${T.kurz}</p>
+    <p class="small"><b>Energie:</b> ${T.energie}</p>
+    <h4>So gehst du an Projekte</h4>
+    <ul class="vscard" style="border:0;padding:0;background:none;list-style:none">
+      ${T.projekt.map(p=>`<li style="padding-left:16px;position:relative">${p}</li>`).join("")}
+    </ul>
+    <p class="small"><b>Deine Strategie:</b> ${T.strategie}</p>
+    <div class="friction" style="background:linear-gradient(180deg,var(--sage-soft),#fff);border-color:var(--sage)">
+      <div class="eyebrow" style="color:var(--sage-d)">Deine Autorität · ${A.label}</div>
+      <p style="margin:0">${A.text}</p>
+    </div>
+    <h4>Deine Zentren</h4>`;
+
+  if(defList.length){
+    html+=`<p class="small"><b>Definiert (deine feste Kraft):</b> ${defList.map(c=>c.name).join(", ")}</p>`;
+  }
+  html+=`<p class="small"><b>Offen (hier nimmst du auf):</b> ${openList.length?openList.map(c=>c.name).join(", "):"keine"}</p>`;
+
+  // die 2-3 wichtigsten offenen Zentren ausführlich
+  const keyOpen = openList.filter(c=>["solar","milz","g","kopf","ajna","sakral","wurzel","herz","kehl"].includes(c.id)).slice(0,3);
+  keyOpen.forEach(c=>{
+    html+=`<div class="crow"><div><div class="cname">${c.name}</div>
+      <div class="states"><span class="pill open">offen</span></div>
+      <p class="small" style="margin-top:6px">${c.fn}</p>
+      <p class="body-note">Körper: ${c.koerper}</p></div>
+      <div class="ctext"><p>${c.open}</p></div></div>`;
+  });
+  html+=`</div>`;
+  return html;
+}
+
+function comparePeople(nA,tA,auA,dA,nB,tB,auB,dB){
+  const TA=TYPES[tA], TB=TYPES[tB];
+  let html=`<div class="rblock">
+    <div class="eyebrow">Eure Energietypen nebeneinander</div>
+    <h3>${nA} & ${nB}</h3>
+    <div class="vs">
+      <div class="vscard a"><div class="who">${nA}</div><div class="ty">${TA.label}</div>
+        <ul>${TA.projekt.map(p=>`<li>${p}</li>`).join("")}</ul>
+        <p class="small" style="margin-top:8px"><b>Autorität:</b> ${AUTH[auA].label}</p></div>
+      <div class="vsmid">trifft auf</div>
+      <div class="vscard b"><div class="who">${nB}</div><div class="ty">${TB.label}</div>
+        <ul>${TB.projekt.map(p=>`<li>${p}</li>`).join("")}</ul>
+        <p class="small" style="margin-top:8px"><b>Autorität:</b> ${AUTH[auB].label}</p></div>
+    </div>
+    <div class="friction">
+      <div class="eyebrow">Warum ihr euch manchmal missversteht</div>
+      <p style="margin:0">${frictionText(tA,tB)}</p>
+    </div>
+  </div>`;
+
+  // Zentren-Vergleich
+  let rows="";
+  CENTERS.forEach(c=>{
+    const a=dA.has(c.id), b=dB.has(c.id);
+    let note="";
+    if(a!==b){
+      const openName = a?nB:nA;
+      const defName  = a?nA:nB;
+      note=`<div class="mismatch"><b>${defName}</b> ist hier definiert, <b>${openName}</b> offen. ${c.mismatch}</div>`;
+    } else if(a&&b){
+      note=`<div class="samebox def"><span class="tag">Beide definiert</span><p>${c.both_def}</p></div>`;
+    } else {
+      note=`<div class="samebox open"><span class="tag">Beide offen</span><p>${c.both_open}</p></div>`;
+    }
+    rows+=`<div class="crow">
+      <div><div class="cname">${c.name}</div>
+        <div class="states">
+          <span class="pill ${a?'def':'open'}">${nA}: ${a?'definiert':'offen'}</span>
+          <span class="pill ${b?'def':'open'}">${nB}: ${b?'definiert':'offen'}</span>
+        </div>
+        <p class="small" style="margin-top:6px">${c.fn}</p>
+        <p class="body-note">Körper: ${c.koerper}</p>
+      </div>
+      <div class="ctext">${note}</div>
+    </div>`;
+  });
+  html+=`<div class="rblock"><div class="eyebrow">Eure Zentren im Vergleich</div>
+    <h3>Wo ihr euch trefft und wo einer den anderen aufnimmt</h3>
+    <p class="small">Ein offenes Zentrum trifft ein definiertes. Das ist der Ort, an dem einer die Energie des anderen aufnimmt und leicht denkt, es sei die eigene.</p>
+    ${rows}</div>`;
+  return html;
+}
+
+function run(){
+  const nA=nameOr(nameA.value,"Person A");
+  if(mode==="solo"){
+    result.innerHTML=personBlock(nA, typeA.value, authA.value, defA);
+  } else {
+    const nB=nameOr(nameB.value,"Person B");
+    result.innerHTML=comparePeople(nA,typeA.value,authA.value,defA, nB,typeB.value,authB.value,defB);
+  }
+  result.scrollIntoView({behavior:"smooth",block:"start"});
+}
+</script>
+</body>
+</html>
